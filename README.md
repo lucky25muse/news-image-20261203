@@ -11,16 +11,19 @@ China, a Russian strike on a Kyiv shopping mall, India's delimitation
 package clearing Parliament, a tanker explosion in the Strait of Hormuz
 (as reported by Iran), Nepal declaring 3,915 flood missing dead, US
 employers announcing 75,321 November job cuts, Bitcoin's fall to near
-$52,000, the France–Denmark nuclear-deterrence framework, China's AI
-industry figures and services PMI, and Lamine Yamal's injury.
+$52,000, the France–Denmark nuclear-deterrence framework, China's
+services PMI rising to 51.4, and Lamine Yamal's injury.
 
 Every story happened or was first reported on 3 December 2026. Sources
 checked 2026-12-04: Reuters (Huang testimony; Kyiv mall strike; Hormuz
 tanker; Nepal declaration), The Hindu BusinessLine (India, Dec 3),
 Challenger, Gray & Christmas (job cuts, published Dec 3), CoinDesk
 (Bitcoin, Dec 3), Élysée joint statement (France–Denmark, 2026-12-03),
-Xinhua via SCIO (China AI, Dec 3), Reuters via TradingView (China
-services PMI, Dec 3), USA Today (Yamal, Dec 3). Disputed figures are
+Reuters (China RatingDog services PMI 51.4 for November, released
+Dec 3; employment fell for the first time since April), USA Today
+(Yamal, Dec 3). QA correction 2026-12-04: a core-AI industry figure
+first reported on Dec 2 was removed from the China tile so every
+printed claim is Dec 3-dated. Disputed figures are
 worded safely: India's 850 is a ceiling and the package is not yet law;
 Bitcoin uses "about 11% to near $52,000"; Nepal's overall toll is not
 printed.

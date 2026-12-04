@@ -10,10 +10,14 @@ Sources (checked 2026-12-04): Reuters (Huang Senate testimony, Kyiv
 mall strike, Hormuz tanker, Nepal declaration), The Hindu BusinessLine
 (India delimitation, Dec 3), Challenger Gray & Christmas (Nov job cuts,
 published Dec 3), CoinDesk (Bitcoin, Dec 3), Elysee joint statement
-(France-Denmark, published 2026-12-03), Xinhua via SCIO (China AI,
-Dec 3), Reuters via TradingView (China services PMI, Dec 3), USA Today
-(Yamal, Dec 3). Disputed figures are worded safely: India's 850 is a
-ceiling and the package is not yet law; Bitcoin uses CoinDesk's
+(France-Denmark, published 2026-12-03), Reuters (China RatingDog
+services PMI 51.4 for November, released Dec 3; employment fell for
+the first time since April), USA Today (Yamal, Dec 3). QA correction
+2026-12-04: an earlier China tile paired the PMI with a core-AI
+industry figure first reported on Dec 2 (China Science and Technology
+Daily/CCTV, 2026-12-02); that claim was removed so every printed
+claim is Dec 3-dated. Disputed figures are worded safely: India's 850
+is a ceiling and the package is not yet law; Bitcoin uses CoinDesk's
 "about 11% to near $52,000"; Nepal's overall toll is not printed.
 """
 import os
@@ -215,7 +219,8 @@ cols = [
      "quantum-safe encryption."),
     ("DENMARK · FRANCE", "Macron and Frederiksen agree a nuclear-deterrence "
      "framework in Paris."),
-    ("CHINA", "Core AI industry tops 1.2 trillion yuan; services PMI 51.4."),
+    ("CHINA", "Services PMI rises to 51.4 in November; hiring slips for "
+     "the first time since April."),
     ("SPORT", "Barcelona: Lamine Yamal out for the rest of 2026 with a minor "
      "hamstring injury."),
 ]
