@@ -95,8 +95,8 @@ rect(24, 182, 1000, 188, fill=GOLD)
 cx, cy = 838, 300
 rect(cx - 62, cy - 62, cx + 62, cy + 62, fill=(16, 26, 50), outline=GOLD, width=4)
 rect(cx - 34, cy - 34, cx + 34, cy + 34, outline=GOLD_L, width=3)
-text(cx, cy - 16, "AI", F(SANS_B, 34), GOLD_L, anchor="ma")
-text(cx, cy + 22, "CHIP", F(SANS_B, 17), GOLD_L, anchor="ma")
+text(cx, cy - 20, "AI", F(SANS_B, 34), GOLD_L, anchor="ma")
+text(cx, cy + 16, "CHIP", F(SANS_B, 17), GOLD_L, anchor="ma")
 for i in range(5):
     px = cx - 48 + i * 24
     line(px, cy - 62, px, cy - 84, GOLD, 4)
