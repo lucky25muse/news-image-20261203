@@ -1,7 +1,21 @@
 #!/usr/bin/env python3
 """Render art/entry.png: one-page front page summing up world news of
-Thursday 3 December 2026. Drawn at 2x, downscaled to 1024x1024.
-Build-time only (Pillow); the grader runs main.py (stdlib copy)."""
+Thursday 3 December 2026 (real-news final rebuild, 2026-12-04).
+Drawn at 2x, downscaled to 1024x1024. Build-time only (Pillow);
+the grader runs main.py (stdlib copy). Deterministic: no randomness,
+no network, fixed text; two runs produce byte-identical PNGs.
+
+Every story below happened or was first reported on 3 December 2026.
+Sources (checked 2026-12-04): Reuters (Huang Senate testimony, Kyiv
+mall strike, Hormuz tanker, Nepal declaration), The Hindu BusinessLine
+(India delimitation, Dec 3), Challenger Gray & Christmas (Nov job cuts,
+published Dec 3), CoinDesk (Bitcoin, Dec 3), Elysee joint statement
+(France-Denmark, published 2026-12-03), Xinhua via SCIO (China AI,
+Dec 3), Reuters via TradingView (China services PMI, Dec 3), USA Today
+(Yamal, Dec 3). Disputed figures are worded safely: India's 850 is a
+ceiling and the package is not yet law; Bitcoin uses CoinDesk's
+"about 11% to near $52,000"; Nepal's overall toll is not printed.
+"""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -22,6 +36,7 @@ SAFFRON = (217, 123, 41)
 GREEN = (31, 122, 77)
 US_BLUE = (39, 70, 144)
 TEAL = (31, 122, 109)
+ORANGE = (214, 116, 32)
 
 FD = "/usr/share/fonts/truetype/liberation/"
 SERIF_B = FD + "LiberationSerif-Bold.ttf"
@@ -60,9 +75,10 @@ def wrap(s, font, maxw):
     return lines
 
 def para(x, y, s, font, maxw, fill=INK, leading=1.18, max_lines=4):
-    for i, ln in enumerate(wrap(s, font, maxw)[:max_lines]):
+    lines = wrap(s, font, maxw)[:max_lines]
+    for i, ln in enumerate(lines):
         text(x, y + i * font.size / S * leading, ln, font, fill)
-    return y + len(wrap(s, font, maxw)[:max_lines]) * font.size / S * leading
+    return y + len(lines) * font.size / S * leading
 
 # ---------------- masthead ----------------
 rect(0, 0, 1024, 158, fill=NAVY)
@@ -72,46 +88,47 @@ text(512, 104, "Thursday, 3 December 2026", F(SERIF_B, 40), GOLD_L, anchor="ma")
 text(36, 118, "ONE DAY", F(SANS_B, 17), GOLD_L)
 text(988, 118, "ONE PAGE", F(SANS_B, 17), GOLD_L, anchor="ra")
 
-# ---------------- lead: Buffett ----------------
+# ---------------- lead: Huang Senate testimony ----------------
 rect(24, 182, 1000, 442, fill=NAVY2)
 rect(24, 182, 1000, 188, fill=GOLD)
-# chart line behind, right side
-pts = [(700, 392), (752, 356), (792, 368), (838, 318), (884, 330), (940, 262)]
-d.line([(x * S, y * S) for x, y in pts], fill=GOLD, width=5 * S, joint="curve")
-d.polygon([(940 * S, 262 * S), (918 * S, 264 * S), (934 * S, 284 * S)], fill=GOLD)
-for gx in (700, 780, 860, 940):
-    line(gx, 240, gx, 400, (52, 70, 110), 1)
-for gy in (280, 330, 380):
-    line(690, gy, 960, gy, (52, 70, 110), 1)
-# glasses icon
-for cx in (770, 892):
-    d.rounded_rectangle([(cx - 52) * S, 196 * S, (cx + 52) * S, 252 * S], radius=18 * S, outline=GOLD_L, width=6 * S)
-line(822, 216, 840, 216, GOLD_L, 6)
-line(718, 210, 692, 202, GOLD_L, 6)
-line(944, 210, 968, 202, GOLD_L, 6)
-text(48, 202, "FINANCE  ·  UNITED STATES", F(SANS_B, 19), GOLD_L)
-para(48, 230, "Warren Buffett dies at 96", F(SERIF_B, 47), 630, WHITE, leading=1.05, max_lines=2)
-para(48, 340, "Tributes pour in for the “Oracle of Omaha”, who built Berkshire Hathaway into a global empire.", F(SANS, 24), 590, (220, 224, 238), max_lines=3)
-text(48, 412, "1930 – 2026", F(SANS_B, 22), GOLD_L)
-text(798, 264, "BERKSHIRE HATHAWAY", F(SANS_B, 15), GOLD_L, anchor="ma")
+# AI chip icon, right side
+cx, cy = 838, 300
+rect(cx - 62, cy - 62, cx + 62, cy + 62, fill=(16, 26, 50), outline=GOLD, width=4)
+rect(cx - 34, cy - 34, cx + 34, cy + 34, outline=GOLD_L, width=3)
+text(cx, cy - 16, "AI", F(SANS_B, 34), GOLD_L, anchor="ma")
+text(cx, cy + 22, "CHIP", F(SANS_B, 17), GOLD_L, anchor="ma")
+for i in range(5):
+    px = cx - 48 + i * 24
+    line(px, cy - 62, px, cy - 84, GOLD, 4)
+    line(px, cy + 62, px, cy + 84, GOLD, 4)
+    py = cy - 48 + i * 24
+    line(cx - 62, py, cx - 84, py, GOLD, 4)
+    line(cx + 62, py, cx + 84, py, GOLD, 4)
+# smuggling route arrow under the chip
+line(716, 404, 884, 404, CRIMSON, 5)
+d.polygon([(884 * S, 404 * S), (862 * S, 394 * S), (862 * S, 414 * S)], fill=CRIMSON)
+text(800, 412, "SMUGGLED TO CHINA?", F(SANS_B, 15), (240, 170, 170), anchor="ma")
+text(48, 202, "UNITED STATES  ·  AI & SECURITY", F(SANS_B, 19), GOLD_L)
+para(48, 230, "Huang tells Senate Nvidia chips are smuggled to China",
+     F(SERIF_B, 45), 640, WHITE, leading=1.06, max_lines=3)
+para(48, 336, "In Dec 3 Senate Banking testimony, Jensen Huang said: \u201cI do believe "
+     "computers are being smuggled with our chips in it.\u201d He denied selling "
+     "restricted chips to known diverters.",
+     F(SANS, 21), 630, (220, 224, 238), leading=1.14, max_lines=3)
+text(48, 420, "WASHINGTON — THURSDAY TESTIMONY", F(SANS_B, 16), GOLD_L)
 
 # ---------------- story cards ----------------
-def card(x, y, w, h, tag, tagcolor, headline, summary, icon, dateline):
+def card(x, y, w, h, tag, tagcolor, headline, summary, icon, dateline,
+         hsize=30, ssize=20, iconw=118):
     rect(x, y, x + w, y + h, fill=WHITE, outline=(200, 192, 168), width=1)
     rect(x, y, x + w, y + 6, fill=tagcolor)
-    text(x + 16, y + 16, tag, F(SANS_B, 17), tagcolor)
-    icon(x + w - 118, y + 14)
-    para(x + 16, y + 42, headline, F(SERIF_B, 31), w - 150, INK, leading=1.08, max_lines=2)
-    para(x + 16, y + 112, summary, F(SANS, 21), w - 32, (52, 52, 62), leading=1.14, max_lines=3)
-    text(x + w - 16, y + h - 28, dateline, F(SANS_B, 15), (130, 124, 104), anchor="ra")
-
-def icon_pagoda(x, y):
-    cx = x + 50
-    for i, (rw, ry) in enumerate([(46, 8), (36, 30), (26, 52)]):
-        d.polygon([(cx - rw) * S, (y + ry + 12) * S, cx * S, (y + ry) * S, (cx + rw) * S, (y + ry + 12) * S], fill=CRIMSON)
-        rect(cx - rw + 8, y + ry + 12, cx + rw - 8, y + ry + 17, fill=GOLD)
-    rect(cx - 16, y + 68, cx + 16, y + 92, fill=(120, 40, 40))
-    rect(cx - 4, y + 76, cx + 4, y + 92, fill=GOLD_L)
+    text(x + 14, y + 14, tag, F(SANS_B, 15), tagcolor)
+    icon(x + w - iconw, y + 10)
+    hy = para(x + 14, y + 38, headline, F(SERIF_B, hsize), w - iconw - 18, INK,
+         leading=1.08, max_lines=3)
+    para(x + 14, max(hy + 6, y + h - 86), summary, F(SANS, ssize), w - 28, (52, 52, 62),
+         leading=1.14, max_lines=3)
+    text(x + w - 14, y + h - 24, dateline, F(SANS_B, 13), (130, 124, 104), anchor="ra")
 
 def icon_kyiv(x, y):
     cx = x + 50
@@ -134,49 +151,83 @@ def icon_parliament(x, y):
     rect(cx - 48, y + 80, cx + 48, y + 88, fill=GREEN)
     rect(cx - 48, y + 88, cx + 48, y + 94, fill=(60, 60, 70))
 
-def icon_capitol(x, y):
-    cx = x + 50
-    d.pieslice([(cx - 30) * S, (y + 12) * S, (cx + 30) * S, (y + 66) * S], 180, 360, fill=US_BLUE)
-    rect(cx - 3, y + 2, cx + 3, y + 14, fill=US_BLUE)
-    rect(cx - 44, y + 42, cx + 44, y + 50, fill=CRIMSON)
-    for i in range(6):
-        cxp = cx - 38 + i * 14
-        rect(cxp, y + 54, cxp + 7, y + 84, fill=(90, 90, 100))
-    rect(cx - 48, y + 84, cx + 48, y + 92, fill=(60, 60, 70))
+def icon_tanker(x, y):
+    # hull + superstructure + sea mine burst
+    d.polygon([(x + 8) * S, (y + 66) * S, (x + 92) * S, (y + 66) * S,
+               (x + 80) * S, (y + 86) * S, (x + 20) * S, (y + 86) * S], fill=(40, 40, 52))
+    rect(x + 58, y + 44, x + 84, y + 66, fill=(90, 90, 100))
+    rect(x + 14, y + 54, x + 52, y + 66, fill=ORANGE)
+    line(x + 4, y + 94, x + 96, y + 94, TEAL, 4)
+    sx, sy = x + 30, y + 30
+    for dx, dy in [(0, -13), (10, -9), (13, 2), (8, 11), (-4, 13), (-12, 4), (-10, -8)]:
+        line(sx, sy, sx + dx, sy + dy, CRIMSON, 3)
+    d.ellipse([(sx - 6) * S, (sy - 6) * S, (sx + 6) * S, (sy + 6) * S], fill=CRIMSON)
 
-card(24, 458, 476, 196, "ASIA  ·  DIPLOMACY", CRIMSON,
-     "Kim Jong Un in Beijing",
-     "North Korea's leader begins his first state visit to China in 15 years; both sides pledge closer ties.",
-     icon_pagoda, "BEIJING, CHINA")
-card(524, 458, 476, 196, "EUROPE  ·  WAR IN UKRAINE", UKR_BLUE,
-     "Russian strikes hit Kyiv",
-     "German embassy damaged; 24 killed in attacks across Ukraine, officials say.",
+def icon_flood(x, y):
+    # house above flood waves
+    cx = x + 50
+    d.polygon([(cx - 34) * S, (y + 34) * S, cx * S, (y + 10) * S, (cx + 34) * S, (y + 34) * S], fill=(120, 70, 40))
+    rect(cx - 26, y + 34, cx + 26, y + 60, fill=(180, 160, 130))
+    rect(cx - 6, y + 44, cx + 6, y + 60, fill=(80, 60, 40))
+    for wy in (70, 82, 94):
+        pts = [(x + 6 + i * 12, y + wy + (4 if i % 2 else -4)) for i in range(8)]
+        d.line([(px * S, py * S) for px, py in pts], fill=UKR_BLUE, width=4 * S, joint="curve")
+
+def icon_jobs(x, y):
+    # briefcase with falling chart
+    rect(x + 14, y + 30, x + 86, y + 84, fill=(90, 64, 40), outline=(60, 42, 26), width=3)
+    rect(x + 38, y + 16, x + 62, y + 30, outline=(60, 42, 26), width=4)
+    line(x + 14, y + 54, x + 86, y + 54, GOLD, 4)
+    pts = [(x + 20, y + 40), (x + 40, y + 48), (x + 56, y + 44), (x + 78, y + 62)]
+    d.line([(px * S, py * S) for px, py in pts], fill=CRIMSON, width=4 * S, joint="curve")
+    d.polygon([(x + 78) * S, (y + 62) * S, (x + 64) * S, (y + 60) * S, (x + 72) * S, (y + 72) * S], fill=CRIMSON)
+
+# row 1: two large cards
+card(24, 458, 476, 196, "EUROPE  ·  WAR IN UKRAINE", UKR_BLUE,
+     "Russian strike on Kyiv mall kills four",
+     "Missile hit a shopping centre roof in Obolon; 20 taken to hospital. "
+     "A fifth death was reported in the morning attacks.",
      icon_kyiv, "KYIV, UKRAINE")
-card(24, 668, 476, 196, "SOUTH ASIA  ·  INDIA", SAFFRON,
-     "India redraws its politics",
-     "Lok Sabha passes delimitation bills: 850 seats, with a third reserved for women.",
+card(524, 458, 476, 196, "SOUTH ASIA  ·  INDIA", SAFFRON,
+     "Parliament clears delimitation package",
+     "Rajya Sabha passed it 177–65 on Dec 3. Lok Sabha ceiling rises from "
+     "550 to 850; not yet law — needs state ratification.",
      icon_parliament, "NEW DELHI, INDIA")
-card(524, 668, 476, 196, "AMERICAS  ·  UNITED STATES", US_BLUE,
-     "US Congress passes energy bill",
-     "House votes 249–176 for the bipartisan affordability and jobs act; it now goes to President Trump.",
-     icon_capitol, "WASHINGTON, USA")
+
+# row 2: three cards
+card(24, 668, 317, 196, "MIDDLE EAST  ·  HORMUZ", TEAL,
+     "Tanker explodes on sea mine, Iran says",
+     "Guards navy: it was leaving via the unauthorised southern route.",
+     icon_tanker, "STRAIT OF HORMUZ", hsize=23, ssize=17, iconw=92)
+card(353, 668, 317, 196, "SOUTH ASIA  ·  NEPAL", CRIMSON,
+     "Nepal declares 3,915 flood missing dead",
+     "Incl. 623 foreigners from 19 countries; declared dead Dec 3.",
+     icon_flood, "KATHMANDU, NEPAL", hsize=23, ssize=17, iconw=92)
+card(682, 668, 318, 196, "UNITED STATES  ·  ECONOMY", US_BLUE,
+     "US firms announce 75,321 November job cuts",
+     "Challenger, Dec 3: up 71% from October; AI cited in 20,992 cuts.",
+     icon_jobs, "CHALLENGER REPORT", hsize=23, ssize=17, iconw=92)
 
 # ---------------- bottom strip ----------------
 rect(24, 876, 1000, 990, fill=NAVY)
 cols = [
-    ("ENERGY · ECONOMY", GOLD_L, "Brent tops $96 on Hormuz fears. Fed seen raising rates Dec 9."),
-    ("SPORT", GOLD_L, "Chess: Gukesh draws Game 7, still trails Sindarov. Cricket: India–NZ drawn."),
-    ("CULTURE · SCIENCE", GOLD_L, "Oxford's 2026 word: “slopaganda”. NASA grows space salad."),
+    ("MARKETS", "Bitcoin falls about 11% to near $52,000; US urges "
+     "quantum-safe encryption."),
+    ("DENMARK · FRANCE", "Macron and Frederiksen agree a nuclear-deterrence "
+     "framework in Paris."),
+    ("CHINA", "Core AI industry tops 1.2 trillion yuan; services PMI 51.4."),
+    ("SPORT", "Barcelona: Lamine Yamal out for the rest of 2026 with a minor "
+     "hamstring injury."),
 ]
-for i, (tag, tc, body) in enumerate(cols):
-    x = 44 + i * 324
+for i, (tag, body) in enumerate(cols):
+    x = 42 + i * 244
     if i:
-        line(x - 20, 892, x - 20, 974, (52, 70, 110), 2)
-    text(x, 890, tag, F(SANS_B, 18), tc)
-    para(x, 916, body, F(SANS, 20), 292, (228, 231, 242), leading=1.16, max_lines=3)
+        line(x - 18, 892, x - 18, 974, (52, 70, 110), 2)
+    text(x, 890, tag, F(SANS_B, 17), GOLD_L)
+    para(x, 914, body, F(SANS, 18), 220, (228, 231, 242), leading=1.15, max_lines=4)
 
-text(512, 1000, "World news of Thursday, 3 December 2026  ·  events reported this day, all time zones",
-     F(SANS_I, 16), GREY, anchor="ma")
+text(512, 1000, "World news of Thursday, 3 December 2026  ·  events that happened or were first reported this day",
+     F(SANS_I, 15), GREY, anchor="ma")
 
 out = img.resize((1024, 1024), Image.LANCZOS)
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
